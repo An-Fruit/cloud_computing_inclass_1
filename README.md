@@ -1,6 +1,4 @@
-# Project Template - Top-K Hadoop Example. 
-
-# Running on Laptop     ####
+# In-class Activity 1
 
 Prerequisite:
 
@@ -8,42 +6,42 @@ Prerequisite:
 
 - JDK 1.6 or higher
 
-- (If working with eclipse) Eclipse with m2eclipse plugin installed
+The java main classes are:
 
+edu.cs.utexas.HadoopEx.T1Driver
+edu.cs.utexas.HadoopEx.T2Driver 
 
-The java main class is:
+Input file:  flights.csv.bz2.txt  
 
-edu.cs.utexas.HadoopEx.WordCountTopKDriver 
+# Compilation/Running
 
-Input file:  Book-Tiny.txt  
-
-Specify your own Output directory like 
-
-# Running:
-
-
-
-
-## Create a JAR Using Maven 
+### Step 1: Create a JAR Using Maven 
 
 To compile the project and create a single jar file with all dependencies: 
 	
 ```mvn clean package```
 
 
-## Run your application
+### Step 2: Run Task 1 as a Java Application
 
-Inside your shell with Hadoop
-
-Running as Java Application:
-
-```java -jar target/topKHadoop-0.1-SNAPSHOT-jar-with-dependencies.jar SOME-Text-Fiel.txt  intermediatefolder  output  ``` 
-
-For example 
-```java -jar target/topKHadoop-0.1-SNAPSHOT-jar-with-dependencies.jar 20-news-same-line.txt  intermediatefolder  output  ``` 
-
-Or has hadoop application
-
-```hadoop jar your-hadoop-application.jar edu.cs.utexas.HadoopEx.WordCountTopKDriver arg0 arg1 arg2 ```
+```java -cp target/topKHadoop-0.1-SNAPSHOT-jar-with-dependencies.jar edu.cs.utexas.HadoopEx.T1Driver flights.csv.bz2 output/t1-temp output/t1-output``` 
 
 
+### Step 3: Run Task 2 as a Java Application
+
+```java -cp target/topKHadoop-0.1-SNAPSHOT-jar-with-dependencies.jar edu.cs.utexas.HadoopEx.T2Driver flights.csv.bz2 output/t2-temp output/t2-output``` 
+
+
+# Task 1 Results:
+
+```
+ATL	346836
+ORD	285884
+DFW	239551
+```
+
+# Task 2 Results:
+
+```
+
+```
