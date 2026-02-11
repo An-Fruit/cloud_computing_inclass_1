@@ -1,19 +1,17 @@
 package edu.cs.utexas.HadoopEx;
 
-import org.apache.hadoop.io.IntWritable;
-import org.apache.hadoop.io.Text;
-import org.apache.hadoop.mapreduce.Mapper;
-
 import java.io.IOException;
 import java.util.PriorityQueue;
 
-
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Mapper;
 import org.apache.log4j.Logger;
 
 
-public class TopKMapper extends Mapper<Text, Text, Text, IntWritable> {
+public class T1BMapper extends Mapper<Text, Text, Text, IntWritable> {
 
-	private Logger logger = Logger.getLogger(TopKMapper.class);
+	private Logger logger = Logger.getLogger(T1BMapper.class);
 
 
 	private PriorityQueue<WordAndCount> pq;
@@ -37,7 +35,7 @@ public class TopKMapper extends Mapper<Text, Text, Text, IntWritable> {
 
 		pq.add(new WordAndCount(new Text(key), new IntWritable(count)) );
 
-		if (pq.size() > 10) {
+		if (pq.size() > 3) {
 			pq.poll();
 		}
 	}
@@ -48,7 +46,7 @@ public class TopKMapper extends Mapper<Text, Text, Text, IntWritable> {
 		while (pq.size() > 0) {
 			WordAndCount wordAndCount = pq.poll();
 			context.write(wordAndCount.getWord(), wordAndCount.getCount());
-			logger.info("TopKMapper PQ Status: " + pq.toString());
+			logger.info("Task1 PQ Status: " + pq.toString());
 		}
 	}
 
